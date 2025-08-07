@@ -1,0 +1,14 @@
+App\Entity\Action:
+  attributes:
+      id:
+        groups: ['read','message-history']
+      code:
+        groups: ['read','turn-read-stop-event']
+      name:
+        groups: ['read', 'write','turn-read-stop-event']
+      description:
+        groups: ['read','write']
+      stopCode:
+        groups: ['read','write']
+      locale:
+        groups: [ 'write' ]

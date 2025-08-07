@@ -1,0 +1,214 @@
+{
+    "build": {
+        "limits": {
+            "cpu": "200m",
+            "memory": "2048Mi"
+        },
+        "requests": {
+            "cpu": "200m",
+            "memory": "2048Mi"
+        }
+    },
+    "deploy": {
+        "limits": {
+            "cpu": "200m",
+            "memory": "2048Mi"
+        },
+        "requests": {
+            "cpu": "200m",
+            "memory": "2048Mi"
+        }
+    },
+    "containers": {
+        "build": {
+            "limits": {
+                "cpu": "200m",
+                "memory": "2048Mi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "2048Mi"
+            }
+        },
+        "dev": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "dev-2": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "dev-3": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "test": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "prod": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "prod-2": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "dev-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "dev-2-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "dev-3-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "test-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "alt-prod-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "prod-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "build-dmz": {
+            "limits": {
+                "cpu": "200m",
+                "memory": "2048Mi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "2048Mi"
+            }
+        },
+        "test-2": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "test-2-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "test-3": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "test-3-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        },
+        "prod-2-dmz": {
+            "limits": {
+                "cpu": "400m",
+                "memory": "1Gi"
+            },
+            "requests": {
+                "cpu": "200m",
+                "memory": "512Mi"
+            }
+        }
+    }
+}

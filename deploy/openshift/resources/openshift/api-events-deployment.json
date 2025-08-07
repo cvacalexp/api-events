@@ -1,0 +1,210 @@
+{
+    "metadata": {
+        "name": "API Events - Template"
+    },
+    "apiVersion": "v1",
+    "kind": "Template",
+    "objects": [
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "ImageStream"
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "Service",
+            "spec": {
+                "ports": [
+                    {
+                        "name": "8080-tcp",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    },
+                    {
+                        "name": "8443-tcp",
+                        "port": 8443,
+                        "protocol": "TCP",
+                        "targetPort": 8443
+                    }
+                ],
+                "selector": {
+                    "deploymentConfig": "${APPLICATION_NAME}"
+                }
+            }
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "route.openshift.io/v1",
+            "kind": "Route",
+            "spec": {
+                "port": {
+                    "targetPort": "8080-tcp"
+                },
+                "tls:": {
+                    "insecureEdgeTerminationPolicy": "Redirect",
+                    "termination": "edge"
+                },
+                "to": {
+                    "kind": "Service",
+                    "name": "${APPLICATION_NAME}",
+                    "weight": 100
+                }
+            }
+        },
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "DeploymentConfig",
+            "spec": {
+                "template": {
+                    "metadata": {
+                        "name": "${APPLICATION_NAME}",
+                        "labels": {
+                            "deploymentConfig": "${APPLICATION_NAME}",
+                            "application": "${APPLICATION_NAME}"
+                        }
+                    },
+                    "spec": {
+                        "terminationGracePeriodSeconds": 75,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "DOCUMENTROOT",
+                                        "value": "/public"
+                                    },
+                                    {
+                                        "name": "APP_ENV",
+                                        "value": "${APP_ENV}"
+                                    },
+                                    {
+                                        "name": "DATABASE_URL",
+                                        "value": "${DATABASE_URL}"
+                                    },
+                                    {
+                                        "name": "REDIS_URL",
+                                        "value": "${REDIS_URL}"
+                                    },
+                                    {
+                                        "name": "MESSENGER_TRANSPORT_DSN",
+                                        "value": "${MESSENGER_TRANSPORT_DSN}"
+                                    },
+                                    {
+                                        "name": "APIS_COMPANIES_URL",
+                                        "value": "${APIS_COMPANIES_URL}"
+                                    },
+                                    {
+                                        "name": "MY_POD_NAME",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "fieldPath": "metadata.name"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "${APPLICATION_NAME}",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "protocol": "TCP"
+                                    },
+                                    {
+                                        "containerPort": 8443,
+                                        "protocol": "TCP"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "replicas": 1,
+                "selector": {
+                    "deploymentConfig": "${APPLICATION_NAME}"
+                },
+                "strategy": {
+                    "type": "Rolling",
+                    "rollingParams": {
+                        "intervalSeconds": 10,
+                        "updatePeriodSeconds": 5,
+                        "maxSurge": "50%",
+                        "maxUnavailable": "50%",
+                        "timeoutSeconds": 600
+                    }
+                },
+                "triggers": [
+                    {
+                        "imageChangeParams": {
+                            "automatic": false,
+                            "from": {
+                                "kind": "ImageStreamTag",
+                                "name": "${APPLICATION_NAME}:${TAG}"
+                            },
+                            "containerNames": [
+                                "${APPLICATION_NAME}"
+                            ]
+                        },
+                        "type": "ImageChange"
+                    }
+                ]
+            }
+        }
+    ],
+    "parameters": [
+        {
+            "displayName": "API Events",
+            "name": "APPLICATION_NAME",
+            "description": "API Events",
+            "required": true
+        },
+        {
+            "displayName": "Laravel APP_ENV",
+            "name": "APP_ENV"
+        },
+        {
+            "displayName": "DATABASE_URL",
+            "name": "DATABASE_URL"
+        },
+        {
+            "displayName": "REDIS_URL",
+            "name": "REDIS_URL"
+        },
+        {
+            "displayName": "MESSENGER_TRANSPORT_DSN",
+            "name": "MESSENGER_TRANSPORT_DSN"
+        },
+        {
+            "displayName": "APIS_COMPANIES_URL",
+            "name": "APIS_COMPANIES_URL"
+        },
+        {
+            "displayName": "Tag",
+            "name": "TAG",
+            "description": "The tag of the image",
+            "required": true
+        }
+    ],
+    "labels": {}
+}

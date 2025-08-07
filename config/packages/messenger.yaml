@@ -1,0 +1,23 @@
+framework:
+    messenger:
+        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
+        # failure_transport: failed
+
+        serializer:
+            default_serializer: messenger.transport.symfony_serializer
+
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            # failed: 'doctrine://default?queue_name=failed'
+            # sync: 'sync://'
+            # async: '%env(MESSENGER_TRANSPORT_DSN)%'
+            async_history:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%.%env(APP_PREFIX)%.history'
+                options:
+                    dbindex: '%env(APP_REDIS_DB)%'
+                    delete_after_ack: true
+
+        routing:
+            # Route your messages to the transports
+            # 'App\Message\TestMessage': async
+            'App\Message\ModuleHistoryMessage': async_history

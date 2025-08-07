@@ -1,0 +1,26 @@
+App\Entity\Turn:
+  attributes:
+      id:
+          groups: ['read','turn-read','message-history']
+      identifier:
+        groups: ['read','turn-read']
+      number:
+        groups: ['read','turn-read']
+      status:
+        groups: ['read','turn-read']
+      lineIdentifier:
+        groups: [ 'read','turn-read' ]
+      lineName:
+        groups: [ 'read','turn-read' ]
+      sectionIdentifier:
+        groups: [ 'read','turn-read' ]
+      delegation:
+        groups: [ 'read','turn-read' ]
+      waitTime:
+        groups: ['read','turn-read']
+      attentionTime:
+        groups: ['read','turn-read']
+      localCreatedAt:
+        groups: ['read','turn-read']
+      extraFields:
+        groups: ['read','turn-read']

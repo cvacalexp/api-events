@@ -1,0 +1,9 @@
+App\Entity\DelegationType:
+  attributes:
+      id:
+        groups: ['read','turn-read']
+      code:
+        groups: ['read','turn-read']
+      name:
+        groups: ['read']
+

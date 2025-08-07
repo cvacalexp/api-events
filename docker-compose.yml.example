@@ -1,0 +1,21 @@
+version: '3.5'
+
+services:
+
+  web:
+    image: "php-73-openshift"
+    container_name: api_events
+    restart: always
+    working_dir: /opt/app-root/src
+    ports:
+      - "82:8080"
+    volumes:
+      - .:/opt/app-root/src
+    environment:
+      DOCUMENTROOT: /public
+      PHP_MEMORY_LIMIT: 2G
+
+networks:
+  default:
+    external:
+      name: microservices

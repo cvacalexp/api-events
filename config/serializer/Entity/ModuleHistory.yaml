@@ -1,0 +1,28 @@
+App\Entity\ModuleHistory:
+  attributes:
+      id:
+          groups: ['read','module-show']
+      module:
+          groups: ['message-history']
+      userId:
+          groups: ['module-show','message-history']
+      turn:
+        groups: ['module-show','message-history']
+      event:
+        groups: ['module-show','message-history']
+      action:
+        groups: ['module-show','message-history']
+      status:
+        groups: ['module-show','message-history']
+      actionBegin:
+        groups: ['module-show','message-history']
+      actionFinish:
+        groups: ['module-show','message-history']
+      actionSuccess:
+        groups: ['module-show','message-history']
+      errorMessage:
+        groups: ['module-show','message-history']
+      localCreatedAt:
+        groups: ['module-show','message-history']
+      extraFields:
+        groups: ['module-show','message-history']

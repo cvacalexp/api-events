@@ -1,0 +1,66 @@
+{
+    "metadata": {
+        "name": "PCT - API"
+    },
+    "apiVersion": "v1",
+    "kind": "Template",
+    "objects": [
+        {
+            "metadata": {
+                "name": "${APPLICATION_NAME}",
+                "labels": {
+                    "application": "${APPLICATION_NAME}"
+                }
+            },
+            "apiVersion": "v1",
+            "kind": "BuildConfig",
+            "spec": {
+                "output": {
+                    "to": {
+                        "kind": "ImageStreamTag",
+                        "name": "${APPLICATION_NAME}:${TAG}"
+                    }
+                },
+                "source": {
+                    "type": "Binary",
+                    "contextDir": "${CONTEXT_DIR}"
+                },
+                "strategy": {
+                    "type":"Docker",
+                    "dockerStrategy": {
+                        "from": {
+                            "kind":"ImageStreamTag",
+                            "name":"php-73-sqlsrvr:latest"
+                        },
+                        "env" : [],
+                        "dockerfilePath": "./Dockerfile"
+                    }
+                },
+                "triggers": [
+                    {
+                        "imageChange": {},
+                        "type": "ImageChange"
+                    },
+                    {
+                        "type": "ConfigChange"
+                    }
+                ]
+            }
+        }
+    ],
+    "parameters": [
+        {
+            "displayName": "API Events",
+            "name": "APPLICATION_NAME",
+            "description": "API Events",
+            "required": true
+        },
+        {
+            "displayName": "Tag",
+            "name": "TAG",
+            "description": "The tag of the image",
+            "required": true
+        }
+    ],
+    "labels": {}
+}

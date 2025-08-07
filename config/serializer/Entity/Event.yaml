@@ -1,0 +1,14 @@
+App\Entity\Event:
+  attributes:
+      id:
+        groups: ['read','message-history']
+      code:
+        groups: ['read']
+      name:
+        groups: ['read','write']
+      description:
+        groups: ['read','write' ]
+      isStop:
+        groups: ['read','write' ]
+      locale:
+        groups: [ 'write' ]

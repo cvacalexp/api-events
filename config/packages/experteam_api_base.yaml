@@ -1,0 +1,9 @@
+experteam_api_base:
+    params:
+        remote_url: '%env(APIS_COMPANIES_URL)%/parameters-values'
+        defaults:
+            QUEUE_MANAGER_PROVIDER_URL: 'http://7.244.86.163:8080/eFlowservicecorews/servicecore.asmx'
+    elk_logger:
+        channel: api-events
+    fixtures:
+        release: 1.0.0

@@ -1,0 +1,24 @@
+App\Entity\Module:
+  attributes:
+      id:
+        groups: ['read','turn-read','message-history']
+      lastUserId:
+        groups: ['read', 'turn-read']
+      turn:
+        groups: ['read']
+      event:
+        groups: ['read']
+      action:
+        groups: ['read']
+      status:
+        groups: ['read']
+      startAvailable:
+        groups: ['read', 'turn-read']
+      availableForTurn:
+        groups: ['read', 'turn-read']
+      token:
+        groups: ['read', 'turn-read']
+      extraFields:
+        groups: ['read', 'turn-read']
+      moduleHistory:
+        groups: [ 'module-show' ]

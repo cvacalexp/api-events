@@ -1,0 +1,12 @@
+App\Entity\Delegation:
+  attributes:
+      id:
+        groups: ['read','turn-read']
+      delegationType:
+        groups: ['read','turn-read']
+      locationId:
+        groups: ['read']
+      lineIdentifier:
+        groups: ['read','turn-read']
+      sectionIdentifier:
+        groups: ['read','turn-read']

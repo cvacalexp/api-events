@@ -1,0 +1,20 @@
+App\Entity\EventActionStatus:
+  attributes:
+      id:
+        groups: ['read']
+      event:
+        groups: ['read']
+      eventId:
+        groups: ['new','write']
+      action:
+        groups: ['read']
+      actionId:
+        groups: ['new','write' ]
+      status:
+        groups: ['read' ]
+      statusId:
+        groups: [ 'new','write' ]
+      statusQm:
+        groups: ['read']
+      statusQmId:
+        groups: ['new','write' ]

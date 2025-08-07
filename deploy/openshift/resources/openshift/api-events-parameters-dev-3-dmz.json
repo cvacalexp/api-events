@@ -1,0 +1,9 @@
+{
+    "APPLICATION_NAME": "api-events",
+    "APP_ENV": "dev",
+    "DATABASE_URL": "mssql://usercra:Cra.2023@156.137.80.44:1525/api-events-dev-3",
+    "REDIS_URL": "redis://Diciembre$2021.Experteam@156.137.93.40:30647",
+    "MESSENGER_TRANSPORT_DSN": "redis://Diciembre$2021.Experteam@156.137.93.40:30647/messages",
+    "APIS_COMPANIES_URL": "http://api-companies.exp-cra-dem-dev-3.svc.cluster.local:8080/api",
+    "TAG": "latest"
+}

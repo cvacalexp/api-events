@@ -1,0 +1,85 @@
+@Library('multicontainer') _
+nodeContainer([image(alias: 'node', imageName: 'docker.artifactory.dhl.com/experteammx/ci-php-node:73')], 'prod-prg', 'jenkins-slave-prg'){
+    def failed_stage
+    try{
+        def TagVersion = "${env.BRANCH_NAME}"
+        def application = 'api-events'
+        def gitUrl = "https://git.dhl.com/EXPAM-CRA10/express-api-events.git"
+        def credential = 'git-dicazare'
+        def credential_docker = 'docker-dicazare'
+        def dockerArtifactoryAddress = 'rtl-docker-release.artifactory.dhl.com'
+        def imageNameOut = "${application}"
+        def version = "${env.BRANCH_NAME}"
+
+        stage('Checkout') {
+            checkout([$class: 'GitSCM',
+                      branches: [[name: "${TagVersion}"]],
+                      doGenerateSubmoduleConfigurations: false,
+                      extensions: [],
+                      gitTool: 'Default',
+                      submoduleCfg: [],
+                      userRemoteConfigs: [[credentialsId: credential, url: gitUrl]]
+                    ])
+            sh "echo 'Release tag version ${TagVersion}'"
+            echo "My branch is: ${env.BRANCH_NAME}"
+
+            sh "pwd"
+            failed_stage = env.STAGE_NAME
+        }
+
+        stage('Composer install') {
+            container('node') {
+                sh "composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts"
+                sh 'rm -rf .git'
+                sh 'chmod +rx start.sh'
+                sh 'ls -la'
+                sh 'php bin/console assets:install public'
+            }
+            failed_stage = env.STAGE_NAME
+        }
+
+        /*stage('Test Stage') {
+            container('node') {
+                sh "php bin/phpunit -v"
+            }
+            failed_stage = env.STAGE_NAME
+        }*/
+
+        stage('Podman build') {
+
+            withCredentials([[$class: 'UsernamePasswordMultiBinding',
+                            credentialsId: credential_docker,
+                            usernameVariable: 'SRV_USER',
+                            passwordVariable: 'SRV_PW']]){
+                sh "docker login ${dockerArtifactoryAddress} -u '${SRV_USER}' -p '${SRV_PW}'"
+            }
+
+            sh "docker build -t ${dockerArtifactoryAddress}/${application}/${imageNameOut}:${version} --format docker -f deploy/jenkins/Dockerfile ."
+            sh "docker push ${dockerArtifactoryAddress}/${application}/${imageNameOut}:${version}"
+            failed_stage = env.STAGE_NAME
+        }
+
+        stage('Run other job'){
+            build job: 'root-folder/Openshift-V4/Api-Events/regional-deploy/build-and-deploy-tag-in-openshift', parameters: [
+                string(name: 'imageNameOut', value: "${imageNameOut}"),
+                string(name: 'version', value: "${version}")
+            ], wait:false
+            failed_stage = env.STAGE_NAME
+        }
+        currentBuild.result = 'SUCCESS'
+    }catch (err) {
+        currentBuild.result = 'FAILURE'
+    }
+    finally {
+        if(currentBuild.result == 'FAILURE'){
+            emailext to: "gabriela.duque@dhl.com, diego.cazares@dhl.com, j.rondon_osorio@dhl.com, c.vaca_loaiza@dhl.com, noemi.tillaguango@dhl.com, belen.sanchez@dhl.com",
+              subject: "Status of pipeline: ${currentBuild.fullDisplayName}",
+              body: "Error en la ejecución del pipeline ${currentBuild.fullDisplayName}, revise el detalle de la ejecucion en la siguiente URL: ${env.BUILD_URL}, el pipeline finalizo con un status:  ${currentBuild.result}, fallo en el stage: ${failed_stage}",
+              attachLog: true
+        }else{
+            emailext to: "gabriela.duque@dhl.com, diego.cazares@dhl.com, j.rondon_osorio@dhl.com, c.vaca_loaiza@dhl.com, noemi.tillaguango@dhl.com, belen.sanchez@dhl.com",
+              subject: "Status of pipeline: ${currentBuild.fullDisplayName}",
+              body: "El pipeline ${currentBuild.fullDisplayName}, se ejecuto exitosamente, el pipeline finalizo con un status:  ${currentBuild.result}"
+        }
+    }
+}
